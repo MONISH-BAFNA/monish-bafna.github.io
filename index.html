@@ -511,6 +511,8 @@ $('#sgo').onclick=()=>{play.close();Game.drone()};$('#sheli').onclick=()=>{play.
 const pv=()=>$('#pit svg').setAttribute('viewBox',innerWidth<680?'112 0 684 400':'0 0 900 400');pv();addEventListener('resize',pv);
 resetL();resetP();
 </script>
-<link rel="modulepreload" href="./lib/three.module.min.js"><link rel="modulepreload" href="./lib/three.core.min.js"><script type="module" src="world.js?v=0d5d47b9"></script>
-<script>addEventListener('error',e=>{if(e.target.tagName==='SCRIPT'){REVEAL();$('#start').hidden=true;$('#load').textContent='The 3D city could not load here, but all the work is one click away.'}},true)</script>
+<link rel="modulepreload" href="./lib/three.module.min.js"><link rel="modulepreload" href="./lib/three.core.min.js"><script type="module" src="world.js?v=d6b694e2"></script>
+<script>addEventListener('error',e=>{if(e.target.tagName==='SCRIPT'){flat()}},true);
+function flat(){REVEAL();const b=$('#start'),n=b.cloneNode();n.disabled=false;n.textContent='See all work';b.replaceWith(n);n.onclick=openWork;$('#load').hidden=false;$('#load').textContent='The 3D city can’t open in this browser, because 3D graphics are turned off. All my work, my CV and the timeline are still here.'}
+{let ok=0;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(e){}if(!ok)setTimeout(flat,900)}</script>
 </body></html>
