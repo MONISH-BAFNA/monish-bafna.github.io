@@ -1130,7 +1130,7 @@ await SLICE(17/73);
   // the towers on the point share a podium with steps and a pool
   slab(125,-156.4,161,-143.4,1.5,.42,'#e9dfd0','#c9bca6');slab(140,-154,147.4,-146,1,.47,'#58bccb','#58bccb',.42);strip(rrect(139.6,-154.4,147.8,-145.6,1.3,5),.4,.52,'#fbf4e6',1);
   // ---- behind the row: a lane, villas with gardens, and a playground
-  const lane=LANEP;strip(lane,8.2,.028,PAVE);strip(lane,5,.05,ROAD);for(let i=3;i<38;i+=4)strip([lane[i],lane[i+1]],.16,.07,'#fff6e6');cy(6.4,6.4,.03,PAVE,131.4,0,86.6,{n:48,flat:1});cy(5,5,.05,ROAD,131.4,0,86.6,{n:48,flat:1});cy(1.9,2.1,.34,'#efe3cd',131.4,.02,86.6,{n:32});cy(1.7,1.7,.1,'#6aa455',131.4,.32,86.6,{n:32,flat:1});for(let i=0;i<9;i++)sp(.2,['#e2437a','#ffc53a','#fff'][i%3],131.4+cos(i*.7)*1.2,.52,86.6+sin(i*.7)*1.2,{n:1,flat:1});
+  const lane=LANEP;strip(lane,8.2,.028,PAVE);strip(lane,5,.05,ROAD);for(let i=3;i<38;i+=4)strip([lane[i],lane[i+1]],.16,.07,'#fff6e6');cy(6.4,6.4,.03,PAVE,131.4,0,86.6,{n:48,flat:1});flat(Array.from({length:56},(_,i)=>[131.4+cos(i/56*TAU)*5,86.6+sin(i/56*TAU)*5]),.062,ROAD);cy(1.9,2.1,.34,'#efe3cd',131.4,.02,86.6,{n:32});cy(1.7,1.7,.1,'#6aa455',131.4,.32,86.6,{n:32,flat:1});for(let i=0;i<9;i++)sp(.2,['#e2437a','#ffc53a','#fff'][i%3],131.4+cos(i*.7)*1.2,.52,86.6+sin(i*.7)*1.2,{n:1,flat:1});
   const villa=(x,z,ry,c,rc,g)=>{at(x,.03,z,ry,()=>{// clay roof, deep veranda, garden wall
    slab(-6.4,-5,6.4,7.2,.5,.05,'#a6cf78','#a6cf78',0);strip([[0,3],[0,7.4]],1.5,.075,'#ead8bb');for(const s of[-1,1]){bx(5,.62,.24,WT,s*3.85,.03,7.1);bx(.24,.62,12,WT,s*6.3,.03,1.1);bx(.5,1,.5,rc,s*1.25,.03,7.1)}bx(12.8,.62,.24,WT,0,.03,-4.9);
    bx(8.4,.35,6.4,'#cdbb9b',0,.03,-.9);bx(8,2.7,5.4,c,0,.35,-1.3);bx(5.6,2.4,4.6,c,-1.1,3.05,-1.5);
@@ -1893,9 +1893,44 @@ await SLICE(40/73);
  at(163.6,.1,117.0,.4,()=>{bx(.1,2.2,.1,'#8b5a33');bx(1.7,.1,.1,'#8b5a33',0,1.45,0);bx(.7,.8,.24,'#2f6fb0',0,.85,0);sp(.24,'#e6c886',0,1.95,0,{n:3,flat:1});cn(.44,.4,'#a8643a',0,2.08,0,{n:14})});at(133,.05,120.8,0,()=>{cy(1.05,1.1,.8,'#b9ab95',0,0,0,{n:22});cy(.86,.86,.03,'#3a7f8c',0,.79,0,{n:20,flat:1});for(const s of[-1,1])bx(.12,2.1,.12,'#8b5a33',s*.95,0,0,Q);cy(.08,.08,2.1,'#a8703f',0,1.7,0,{z:PI/2,mid:1,n:8});roof(2.8,.8,1.7,'#b8402f',0,2.05,0)});wall(133,120.8,1.4);
  for(const[x,z]of[[145,111],[167.6,111],[167.6,122.4],[145,123]])for(const dx of[-6.4,0,6.4])wall(x+dx,z,4.6);wall(126,113.3,4)}
 await SLICE(41/73);
+// ================= evening light for the gardens, yards and terraces: baked, so it is free =================
+const PLUS=[// x, y, z, reach, strength, lamps
+ // say hello, the flower crescent, the sun shades, the lighthouse and the kite hill
+ [177,.6,83,9.4,1.25,[[170.6,79],[183.4,79],[183,88.4]]],[172.4,1.4,75.6,5,1.5,[]],[178.6,1.4,71.8,5,1.5,[]],[184.4,1.4,67.4,5,1.5,[]],[192.9,1.6,69,3.8,2,[]],[186.4,1.6,75.4,3.8,2,[]],[192.9,1.6,79.6,3.8,2,[]],[187,6,95,9.5,.72,[[182.4,98.6],[188,100.4]]],[150,2.6,90,12.4,1.5,[[139.6,95],[160.2,95.4],[150,79.6]]],
+ // the shops on the bay, the villas, the turning circle, both playgrounds, the towers on the point
+ [110,4.4,32.3,9,.68,[[105.2,37.8]]],[117.8,4.4,46.3,9,.68,[[113.8,52.6]]],[126.6,4.4,59.7,9,.68,[[123.6,66.6]]],[137,4.4,69,9.4,.68,[[134.8,76.4]]],[149.3,4.4,77.3,9.4,.68,[]],
+ [105.6,3,83.2,8.6,.95,[]],[118.6,3,93.4,8.6,.95,[]],[131.4,1,86.6,7.4,1.3,[]],[106.9,2.4,102.5,13,1.9,[[96.6,95.2],[96.6,109.8],[117.2,109.8]]],[172.1,2.4,-148.6,11,1.9,[[163.4,-142.2],[180.8,-142.2]]],[187.8,1.8,-139.9,7.6,1.8,[[182.6,-135]]],[132,8,-149.6,13,1,[]],[155,8,-149,11,1,[]],[143.7,1,-150,7,1.3,[]],
+ // the farm
+ [121.4,2.8,107,10,1.3,[]],[125.7,1.4,112.8,6.4,2,[]],[145,1.4,110.7,12.6,1.5,[]],[168,1.4,110.7,12.6,1.5,[]],[145,1.4,122.9,12.4,1.4,[]],[167.8,1.4,122.9,12.4,1.4,[]],[122.6,7,120.6,9,1.2,[[118.8,124.4]]],[192.3,7,103,8.5,1.2,[]],[183.3,7,118.5,9,1.2,[[179.6,122.4]]],
+ // the coffee shop and its terrace, the park and the lake
+ [79,1.6,35.6,8.4,2.1,[]],[66.6,2.4,38,7,1.7,[]],[66.6,6.6,34.3,6,1.6,[]],[-11.2,1.2,43,13.6,1.25,[]],[-20,2.4,55.9,6.4,2.1,[]],[-2.6,1.8,56,6.4,1.9,[]],[15.6,1.8,39,7.6,1,[]],
+ // NID: the court under the big tree, the sculpture court, the lawn
+ [-68.6,3,86,12.5,1.5,[]],[-76,2.6,103.6,10.4,1.7,[[-86,109.2],[-66.6,109]]],[-59.6,2.4,102,9.4,1.8,[]],
+ // home: the drive, the cars, the pool court, the garden with its fountain
+ [-6,1.4,-40,13.4,1.25,[]],[-21,1.6,-46.6,9.6,1.35,[]],[-6,2.4,-55.6,10,1.15,[]],[17.4,1.8,-45.2,9.6,2,[]],[11.4,1.6,-42,7.6,1.6,[]],
+ // the space centre: assembly hall, control centre, Mars yard, tanks and old rockets
+ [-75.6,7,-91.8,15,.72,[[-65.2,-88],[-65.2,-96],[-72,-83.6]]],[-48.6,4,-91,13,.85,[[-56,-84.8]]],[-52.8,1.6,-103.6,7.2,1.7,[]],[-43,2.4,-111.4,7.6,1,[]],[-46.5,2.4,-83.6,8,1.7,[]],[-77,2.4,-106.6,8.4,1.4,[]],
+ // the airport stands
+ [20,2.8,96,12,1.15,[]],[40,2.8,96,12,1.15,[]],[60,2.8,96,12,1.15,[]],[76,2.4,95.4,9.4,1.25,[]],[79.6,9,105,9.4,1.15,[]],[7.6,1.4,94.6,7,1.1,[]],
+ // the working half of the project blocks
+ [-79.4,2.6,-43,7,1.2,[]],[-46,2.4,-43,9.4,1.25,[]],[-46.4,1.6,-2.6,10,1.15,[]],[-77.6,1.8,1.6,7.4,1.2,[]],[-75.4,2.2,-10.4,9,1.1,[]],[41.4,2,3.8,8,1.3,[]],[52,2,4,6,1.2,[]],[71.4,1.8,-5.8,6.6,1.7,[]],[69.8,1.8,1.6,6,1.4,[]],[82,1.8,1.4,6.6,1.4,[]]],
+ // low garden lamps, and a warm lantern under every sun shade
+ BOL=[],LAN=[[192.9,2.1,69],[186.4,2.1,75.4],[192.9,2.1,79.6],[77.55,2.55,36.7],[81.75,2.55,32.8],[81.55,2.55,38],[76.15,2.55,32.2],[-20,3.1,55.9],[-5.2,2.1,57.2]];
+{const ring=(x,z,r,n,a0=0,sk)=>{for(let i=0;i<n;i++){const a=a0+i/n*TAU;if(!sk||!sk(a%TAU))BOL.push([x+cos(a)*r,z+sin(a)*r])}},loc=(x,z,ry,L)=>L.forEach(([a,b])=>BOL.push([x+cos(ry)*a+sin(ry)*b,z-sin(ry)*a+cos(ry)*b]));
+ ring(177,83,6.9,10,.31,a=>abs(a-PI/2)<.3);for(const a of[.27,.45,.63,.81])BOL.push([166+sin(a)*26,53+cos(a)*26]);
+ loc(105.6,83.2,2.34,[[-1.25,4.4],[1.25,4.4],[-5.4,6],[5.4,6]]);loc(118.6,93.4,2.62,[[-1.25,4.4],[1.25,4.4],[-5.4,6],[5.4,6]]);ring(131.4,86.6,5.8,8,.2,a=>a>3&&a<4.7);
+ for(const x of[155,158.3])for(const z of[105.2,115.6,119.2])BOL.push([x,z]);
+ for(let i=0;i<12;i++){const a=(i+.5)/12*TAU,r=lakeR(a);BOL.push([LK.x+cos(a)*(LK.a*r+4.7),LK.z+sin(a)*max(LK.b*r+4.7,12.4)])}
+ for(const z of[-37.4,-41.4,-50])for(const s of[-1,1])BOL.push([17.7+s*1.5,z]);for(const x of[-14,-10,-2,2])BOL.push([x,-33.4]);for(const x of[-66,-60,-54.6])BOL.push([x,98.6]);
+ for(const[x,z]of[[-64,-108],[-58.4,-97.6],[-64.4,-101.4],[-59,-90],[-66,-84.6]])BOL.push([x,z]);
+ const Q={flat:1};for(const[x,z]of BOL)at(x,.05,z,0,()=>{cy(.07,.1,.7,'#23283c',0,0,0,{n:8,flat:1});cy(.1,.1,.17,'#fff',0,.7,0,{n:8,k:'w'});cy(.17,.14,.06,'#23283c',0,.87,0,{n:10,flat:1})});
+ for(const[x,y,z]of LAN)at(x,y,z,0,()=>{cy(.02,.02,.34,'#23283c',0,.1,0,{n:6,flat:1});sp(.17,'#fff',0,0,0,{k:'w',n:2})});
+ // a string of bulbs along the awning of the coffee shop
+ for(let i=0;i<9;i++)sp(.1,'#fff',62.4+i*1.05,3.12,38.72,{k:'w',n:1});
+ LITE.bake(FLOOD.concat(PLUS),GROUND)}
 // ================= after dark: small flood lights on the ground turn every project into something you can still see =================
 {
- const cones=[];for(const[cx,cy0,cz,R0,s,L,CL]of FLOOD)for(const[x,z]of L){const dx=cx-x,dz=cz-z,h=hypot(dx,dz),yaw=Math.atan2(dx,dz),pit=Math.atan2(cy0-.5,h),Q={flat:1};
+ const cones=[];for(const[cx,cy0,cz,R0,s,L,CL]of FLOOD.concat(PLUS))for(const[x,z]of L){const dx=cx-x,dz=cz-z,h=hypot(dx,dz),yaw=Math.atan2(dx,dz),pit=Math.atan2(cy0-.5,h),Q={flat:1};
   at(x,.17,z,yaw,()=>{bx(.56,.07,.42,'#3a3d45');for(const e of[-1,1])bx(.05,.42,.07,'#4a4e58',e*.36,.05,0,Q);bx(.62,.46,.26,'#23262e',0,.22,0,{x:-pit});for(let i=0;i<4;i++)bx(.56,.04,.08,'#4a4e58',0,.27+i*.1,-.15,{x:-pit,flat:1});const c=cos(pit),k=sin(pit);bx(.52,.36,.03,'#fff',0,.27+.14*k,.14*c,{x:-pit,k:'w'})});
   cones.push([x,.62,z,dx,cy0-.62,dz,CL])}
  // tall masts round the four sports grounds
@@ -2127,6 +2162,7 @@ const SUN0=new T.Vector3().subVectors(sun.position,sun.target.position).normaliz
 const haloT=canvasTex(128,128,g=>{const d=g.createRadialGradient(64,64,0,64,64,64);d.addColorStop(0,'#fff6e4');d.addColorStop(.09,'#f3dcd2');d.addColorStop(.16,'#8f82c8');d.addColorStop(.45,'#40399a');d.addColorStop(1,'#000');g.fillStyle=d;g.fillRect(0,0,128,128)});
 const glowM=new T.MeshBasicMaterial({map:canvasTex(128,128,g=>{const d=g.createRadialGradient(64,64,0,64,64,64);d.addColorStop(0,'#ffe2b4');d.addColorStop(.3,'#8d6a48');d.addColorStop(.6,'#2a2030');d.addColorStop(1,'#000');g.fillStyle=d;g.fillRect(0,0,128,128)}),transparent:true,blending:T.AdditiveBlending,depthWrite:false,opacity:0,fog:false});
 {const g=new T.PlaneGeometry(13,13);g.rotateX(-PI/2);const im=new T.InstancedMesh(g,glowM,lampAt.length),d=new T.Object3D();lampAt.forEach(([x,z],i)=>{d.position.set(x,.3,z);d.updateMatrix();im.setMatrixAt(i,d.matrix)});im.frustumCulled=false;S.add(im)}
+{const g=new T.PlaneGeometry(1,1).rotateX(-PI/2),L=[...BOL.map(([x,z])=>[x,.31,z,4.6]),...LAN.map(([x,y,z])=>[x,x>75&&x<83&&z<40?.42:.33,z,6.4])],im=new T.InstancedMesh(g,glowM,L.length),d=new T.Object3D();L.forEach(([x,y,z,s],i)=>{d.position.set(x,y,z);d.scale.set(s,1,s);d.updateMatrix();im.setMatrixAt(i,d.matrix)});im.frustumCulled=false;S.add(im);}
 
 await SLICE(50/73);
 // ================= places: label point, stop, radius =================

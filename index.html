@@ -327,7 +327,7 @@ const PL={
   q:'I studied on both sides of this water.',
   text:['The curve is Marine Drive in Mumbai, with its Art Deco houses and the railway running just behind. I did my diploma at VJTI in the city.','The bridge is the Bandra-Worli Sea Link. I did my B.Tech at FCRIT, across the harbour in Navi Mumbai. Come back at night, when the lamps turn into the Queen’s Necklace.'],
   facts:[['Mumbai side','Diploma in Mechanical Engineering, VJTI, 2018 to 2021'],['Navi Mumbai side','B.Tech Mechanical Engineering, FCRIT, 2021 to 2024'],['Honours','3D printing']]},
- cafe:{tag:'Coffee shop',name:'Coffee break',what:'Sit down, the coffee is on me',kind:'me',go:'Sit and have a coffee',
+ cafe:{tag:'Coffee shop',name:'Coffee break',what:'Sit down, the coffee is on me',kind:'me',go:'Have a coffee',
   q:'This is where I go when the laptop is closed.',
   text:['I’m always looking for a new coffee place, and I love trying things I’ve never done before. On the table are a few of my favourites.'],
   facts:[['The camera','Photography and travelling'],['The helmet','Formula 1 and go-karting'],['The cupcake','Baking'],['The sticks','Garba'],['Not on the table','Horse riding, motorcycle touring, singing and poetry']]},
@@ -511,7 +511,7 @@ $('#sgo').onclick=()=>{play.close();Game.drone()};$('#sheli').onclick=()=>{play.
 const pv=()=>$('#pit svg').setAttribute('viewBox',innerWidth<680?'112 0 684 400':'0 0 900 400');pv();addEventListener('resize',pv);
 resetL();resetP();
 </script>
-<link rel="modulepreload" href="./lib/three.module.min.js"><link rel="modulepreload" href="./lib/three.core.min.js"><script type="module" src="world.js?v=d6b694e2"></script>
+<link rel="modulepreload" href="./lib/three.module.min.js"><link rel="modulepreload" href="./lib/three.core.min.js"><script type="module" src="world.js?v=675a70d1"></script>
 <script>addEventListener('error',e=>{if(e.target.tagName==='SCRIPT'){flat()}},true);
 function flat(){REVEAL();const b=$('#start'),n=b.cloneNode();n.disabled=false;n.textContent='See all work';b.replaceWith(n);n.onclick=openWork;$('#load').hidden=false;$('#load').textContent='The 3D city can’t open in this browser, because 3D graphics are turned off. All my work, my CV and the timeline are still here.'}
 {let ok=0;try{ok=!!document.createElement('canvas').getContext('webgl2')}catch(e){}if(!ok)setTimeout(flat,900)}</script>
