@@ -2587,6 +2587,9 @@ let TPAD=0;{const p=$('#pad'),B=[...p.querySelectorAll('button')],own=new Map();
  for(const g of p.children){g.addEventListener('pointerdown',e=>{e.preventDefault();const b=at2(g,e);if(!b&&g.className!=='dp')return;try{g.setPointerCapture(e.pointerId)}catch{}TPAD=1;if(watch)watch.t=0;if(W.sit)standUp();start();C.goal=C.want=null;document.body.classList.add('going');set(e.pointerId,b)});
   g.addEventListener('pointermove',e=>{if(own.has(e.pointerId))set(e.pointerId,at2(g,e)||(g.className==='dp'?'':own.get(e.pointerId)))});
   for(const q of['pointerup','pointercancel','lostpointercapture'])g.addEventListener(q,e=>{if(own.has(e.pointerId))set(e.pointerId,null);rest()});g.addEventListener('contextmenu',e=>e.preventDefault())}
+ // a long hold is driving, not a long press: the browser gets no say in it
+ for(const g of[...p.children,$('#ud')])g.addEventListener('touchstart',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+ for(const g of[cv,$('#ud'),$('#mid'),$('#zoom'),$('#left'),$('#guide')])g.addEventListener('contextmenu',e=>{if(matchMedia('(pointer:coarse)').matches)e.preventDefault()});
  // a screen reader or a keyboard on a tablet: a plain press gives a short push
  B.forEach(b=>b.addEventListener('click',e=>{if(e.detail)return;start();C.goal=C.want=null;TPAD=1;keys.add(b.dataset.k);setTimeout(()=>keys.delete(b.dataset.k),320)}));
  addEventListener('keydown',e=>{if(KEY[e.code])TPAD=0});addEventListener('blur',()=>{for(const id of[...own.keys()])set(id,null);rest()})}
