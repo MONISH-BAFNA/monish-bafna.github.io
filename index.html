@@ -376,19 +376,37 @@ Object.assign(PL,{gar:{name:'',what:'',kind:'play',go:'Drive this one'},cricket:
 function openCars(){const d=$('#cars'),L=Game.cars(),P=Game.carPics(),n=Game.carNow();$('#cgrid').innerHTML=L.map((c,i)=>`<button data-car="${i}" aria-pressed="${i===n}"><img src="${P[i]}" alt=""><b>${c.n}</b><span>${i===n?'You’re driving this one':c.d}</span></button>`).join('');d.showModal();Game.focus(true)}
 // his photographs, biggest first. One line each: ['file.jpg','title','place']
 const PHOTOS=[
- ['photo-garba.jpg','Garba night','','960/1280'],
- ['photo-diya.jpg','Diya light','with friends','1600/1200'],
- ['photo-drum.jpg','Ganpati drums','','960/1280'],
- ['photo-bowl1.jpg','Same bowl, different story','made, broken, and the process','1021/1024'],
- ['photo-bowl2.jpg','Same bowl, stronger story','glue, clay, patience and a little gold','1021/1024'],
- ['photo-titan-me.jpg','Titan Company','where I work now','1080/1302'],
- ['photo-steps.jpg','Stone steps in the green','','960/1280'],
- ['photo-ride.jpg','On the road','two helmets, one bike','720/1280'],
- ['photo-garba2.jpg','Before the garba starts','with a friend','960/1280'],
- ['photo-mundu.jpg','White shirt and mundu','','960/1280'],
- ['photo-polaroid.jpg','Kept as an instant print','','720/1280'],
- ['photo-certificate.jpg','Champions certificate','received at Titan','762/1414'],
- ['photo-drum2.jpg','Between two beats','','960/1280']];
+ ['photo-me-sun.jpg','Morning sun','','1500/1500','photo-me-sun-s.jpg'],
+ ['photo-garba.jpg','Garba night','','960/1280','photo-garba-s.jpg'],
+ ['photo-me-trophy.jpg','Trophy night','medal and all','1126/1500','photo-me-trophy-s.jpg'],
+ ['photo-diya.jpg','Diya light','with friends','1600/1200','photo-diya-s.jpg'],
+ ['photo-me-gang.jpg','The whole gang','one big hug','1500/844','photo-me-gang-s.jpg'],
+ ['photo-titan-me.jpg','Titan Company','where I work now','1080/1302','photo-titan-me-s.jpg'],
+ ['photo-me-train.jpg','Explaining our train project','model on the table','843/1500','photo-me-train-s.jpg'],
+ ['photo-drum.jpg','Ganpati drums','','960/1280','photo-drum-s.jpg'],
+ ['photo-me-family.jpg','Everyone on the steps','','1500/1125','photo-me-family-s.jpg'],
+ ['photo-bowl1.jpg','Same bowl, different story','made, broken, and the process','1021/1024','photo-bowl1-s.jpg'],
+ ['photo-bowl2.jpg','Same bowl, stronger story','glue, clay, patience and a little gold','1021/1024','photo-bowl2-s.jpg'],
+ ['photo-me-gudi.jpg','Gudi Padwa','at NID','855/1500','photo-me-gudi-s.jpg'],
+ ['photo-ride.jpg','On the road','two helmets, one bike','720/1280','photo-ride-s.jpg'],
+ ['photo-me-three.jpg','Three in one frame','','1125/1500','photo-me-three-s.jpg'],
+ ['photo-steps.jpg','Stone steps in the green','','960/1280','photo-steps-s.jpg'],
+ ['photo-me-table.jpg','Table for one','','1151/1500','photo-me-table-s.jpg'],
+ ['photo-garba2.jpg','Before the garba starts','with a friend','960/1280','photo-garba2-s.jpg'],
+ ['photo-me-2000.jpg','Dressed for the year 2000','','844/1500','photo-me-2000-s.jpg'],
+ ['photo-me-heart.jpg','Almost a heart','','844/1500','photo-me-heart-s.jpg'],
+ ['photo-certificate.jpg','Champions certificate','received at Titan','762/1414','photo-certificate-s.jpg'],
+ ['photo-me-word.jpg','A quiet word','','674/675','photo-me-word-s.jpg'],
+ ['photo-mundu.jpg','White shirt and mundu','','960/1280','photo-mundu-s.jpg'],
+ ['photo-me-mall.jpg','Phoenix Mall of Asia','Bengaluru','1125/1500','photo-me-mall-s.jpg'],
+ ['photo-me-cheers.jpg','Cheers','','1125/1500','photo-me-cheers-s.jpg'],
+ ['photo-polaroid.jpg','Kept as an instant print','','720/1280','photo-polaroid-s.jpg'],
+ ['photo-me-snow.jpg','Snow day','with a reindeer','1500/893','photo-me-snow-s.jpg'],
+ ['photo-drum2.jpg','Between two beats','','960/1280','photo-drum2-s.jpg'],
+ ['photo-me-selfie.jpg','Selfie time','','1080/1063','photo-me-selfie-s.jpg'],
+ ['photo-me-squeeze.jpg','Squeezed into one selfie','','845/1500','photo-me-squeeze-s.jpg'],
+ ['photo-me-retro.jpg','Back to the nineties','a retro edit, just for fun','1125/1500','photo-me-retro-s.jpg'],
+ ['photo-me-thinking.jpg','Thinking, four ways','made with AI, just for fun','1206/1204','photo-me-thinking-s.jpg']];
 const SNAPS=[['shot-sunset-tower.jpg','Tower at sunset','','shot-sunset-tower-s.jpg',0.571],
  ['shot-lilies.jpg','Water lilies','at the Titan campus','shot-lilies-s.jpg',0.571],
  ['shot-cloud-light.jpg','Between clouds and light','','shot-cloud-light-s.jpg',1.793],
@@ -420,7 +438,7 @@ const SNAPS=[['shot-sunset-tower.jpg','Tower at sunset','','shot-sunset-tower-s.
 const SHOTS=[];// what the visitor took with the big camera
 const photoWall=()=>`<div class="snaps">${SNAPS.map((p,i)=>`<button data-sn="${i}" style="--r:${p[4]}"><img src="${p[3]}" alt="${p[1]}" loading="lazy"></button>`).join('')}</div>${SHOTS.length?`<h3>Pictures you took</h3><div class="shots">${SHOTS.map((p,i)=>`<button data-ph="${i}"><img src="${p[0]}" alt="${p[1]}"></button>`).join('')}</div>`:''}<p class="acts"><button class="go" id="shootit">${SHOTS.length?'Take another photo':'Borrow the camera'}</button></p>`;
 // every print twice, so the row can run round without a seam
-const photoReel=()=>`<section class="preel" aria-label="My photos"><div class="rwin"><div class="rtrk">${[0,1].map(r=>PHOTOS.map((p,i)=>`<button data-pr="${i}"${r?' tabindex="-1" aria-hidden="true"':''}><span class="pframe"><img src="${p[0]}" alt="${r?'':p[1]}" draggable="false" style="aspect-ratio:${p[3]}"></span><b>${p[1]}</b>${p[2]?`<small>${p[2]}</small>`:''}</button>`).join('')).join('')}</div></div><p class="rbar"><button id="rplay"></button><span id="rtip"></span></p></section>`;
+const photoReel=()=>`<section class="preel" aria-label="My photos"><div class="rwin"><div class="rtrk">${[0,1].map(r=>PHOTOS.map((p,i)=>`<button data-pr="${i}"${r?' tabindex="-1" aria-hidden="true"':''}><span class="pframe"><img src="${p[4]}" alt="${r?'':p[1]}" draggable="false" loading="lazy" decoding="async" style="aspect-ratio:${p[3]}"></span><b>${p[1]}</b>${p[2]?`<small>${p[2]}</small>`:''}</button>`).join('')).join('')}</div></div><p class="rbar"><button id="rplay"></button><span id="rtip"></span></p></section>`;
 function preel(){const win=$('#pbody .rwin'),trk=$('#pbody .rtrk');if(!win)return;let on=!matchMedia('(prefers-reduced-motion:reduce)').matches,x=0,v=0,last=0,dn=null,moved=0;const b=$('#rplay'),tip=$('#rtip'),
  set=q=>{on=q;b.textContent=q?'Stop':'Play';tip.textContent=q?'Click any photo to stop':'Click a photo to see it large';win.classList.toggle('stopped',!q)},
  frame=t=>{if(!trk.isConnected||!panel.open)return;const dt=Math.min(.05,(t-last)/1e3||0);last=t;const half=trk.scrollWidth/2;if(dn===null){v+=((on&&!$('#lb').open?46:0)-v)*(1-Math.exp(-dt*4));x+=v*dt}if(half>10)x=((x%half)+half)%half;trk.style.transform=`translate3d(${-x}px,0,0)`;requestAnimationFrame(frame)};
@@ -428,7 +446,7 @@ function preel(){const win=$('#pbody .rwin'),trk=$('#pbody .rtrk');if(!win)retur
  win.onpointerdown=e=>{if(e.button)return;dn=e.clientX;moved=0};win.onpointermove=e=>{if(dn===null)return;const d=e.clientX-dn;if(!moved&&Math.abs(d)<6)return;if(!moved)win.setPointerCapture?.(e.pointerId);moved=1;x-=d;dn=e.clientX;v=0};win.onpointerup=win.onpointercancel=()=>{dn=null};win.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();x+=e.deltaX}},{passive:false});
  trk.addEventListener('click',e=>{const q=e.target.closest('[data-pr]');if(moved){moved=0;return}if(on)return set(false);if(q)lbShow(+q.dataset.pr,PHOTOS)});
  trk.addEventListener('focusin',e=>{const q=e.target.closest('[data-pr]');if(!q||!q.matches(':focus-visible'))return;set(false);v=0;win.scrollLeft=0;x=q.offsetLeft-(win.clientWidth-q.offsetWidth)/2;requestAnimationFrame(()=>win.scrollLeft=0)});requestAnimationFrame(t=>{last=t;frame(t)})}
-let lbI=0,lbL=[];function lbShow(i,q){const L=lbL=q||lbL;lbI=(i+L.length)%L.length;const p=L[lbI];{const im=$('#lb img'),small=(p[3]||'').endsWith('.jpg')&&p[3];im.src=small||p[0];if(small){const b=new Image();b.onload=()=>{if(L===lbL&&L[lbI]===p)im.src=p[0]};b.src=p[0];const q=L[(lbI+1)%L.length];if(q[3])new Image().src=q[0]}}$('#lb img').alt=p[1]||'Photograph';$('#lb p').innerHTML=`<b>${p[1]||''}</b> ${p[2]||''}`;$('#lb i').textContent=`${lbI+1} of ${L.length}`;$('#lb').dataset.one=L.length<2?1:'';if(!$('#lb').open)$('#lb').showModal()}
+let lbI=0,lbL=[];function lbShow(i,q){const L=lbL=q||lbL;lbI=(i+L.length)%L.length;const p=L[lbI];{const im=$('#lb img'),small=[p[4],p[3]].find(q=>(q+'').endsWith('.jpg'));im.src=small||p[0];if(small){const b=new Image();b.onload=()=>{if(L===lbL&&L[lbI]===p)im.src=p[0]};b.src=p[0];const q=L[(lbI+1)%L.length];if(q[3])new Image().src=q[0]}}$('#lb img').alt=p[1]||'Photograph';$('#lb p').innerHTML=`<b>${p[1]||''}</b> ${p[2]||''}`;$('#lb i').textContent=`${lbI+1} of ${L.length}`;$('#lb').dataset.one=L.length<2?1:'';if(!$('#lb').open)$('#lb').showModal()}
 const Game={shot(u){SHOTS.unshift([u,'Your picture','taken from the big camera']);SHOTS.length>12&&SHOTS.pop()},visited:new Set(),go(){},focus(){},lap(){},fly(){},raceDone(p,t,l){const b=store.get('spaP'),q=store.get('spaL');if(!b||p<b)store.set('spaP',p);if(l&&(!q||l<q))store.set('spaL',l.toFixed(2));openGames('hot',{p,t,l})}};
 let tt;function say(s,ms=3200){const t=$('#toast');t.textContent=s;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
 const CASES={};
